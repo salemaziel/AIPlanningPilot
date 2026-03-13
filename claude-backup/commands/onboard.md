@@ -21,7 +21,8 @@ ask the developer to correct it before continuing.
 
 ## Step 3 — Configure `.claude/CLAUDE.md`
 
-Read the current `.claude/CLAUDE.md` in the project repo. Update it:
+Read `${PROJECT_REPO}/.claude/CLAUDE.md` (create the directory and file from
+`${PLANNING_REPO}/claude-backup/CLAUDE.md` if they don't exist). Update it:
 
 - Set the `Developer` field to the name provided (add it if missing)
 - Set the path variables table to the provided paths
@@ -32,12 +33,12 @@ Show the proposed changes and ask for confirmation before writing.
 ## Step 4 — Deploy command files from template
 
 The template files in `${PLANNING_REPO}/claude-backup/` are the
-single source of truth. Copy them to `.claude/` and replace variable references
+single source of truth. Copy them to `${PROJECT_REPO}/.claude/` and replace variable references
 with the developer's literal paths.
 
-1. Copy every file from `claude-backup/commands/` to `.claude/commands/`.
-2. **Sync** hook registrations from `claude-backup/settings.json` into `.claude/settings.json`:
-   - Read both files (create `.claude/settings.json` if it doesn't exist).
+1. Copy every file from `${PLANNING_REPO}/claude-backup/commands/` to `${PROJECT_REPO}/.claude/commands/`.
+2. **Sync** hook registrations from `${PLANNING_REPO}/claude-backup/settings.json` into `${PROJECT_REPO}/.claude/settings.json`:
+   - Read both files (create `${PROJECT_REPO}/.claude/settings.json` if it doesn't exist).
    - For each hook point (`PreToolUse`, `PostToolUse`, `UserPromptSubmit`):
 
      **Identify planning hooks** by command path: entries whose script filename
@@ -48,7 +49,7 @@ with the developer's literal paths.
 
    - Preserve all non-hook settings unchanged.
 
-3. In each `.claude/commands/*.md` file, replace every occurrence of:
+3. In each `${PROJECT_REPO}/.claude/commands/*.md` file, replace every occurrence of:
    - `${PROJECT_REPO}` → the project path from Step 1
    - `${PLANNING_REPO}` → the planning path from Step 1
 
@@ -63,7 +64,7 @@ Show a summary of files deployed and ask for confirmation before writing.
 Copy the hook scripts from the template and configure `env.sh` with the
 developer's paths.
 
-1. Copy every file from `claude-backup/hooks/` to `.claude/hooks/`.
+1. Copy every file from `${PLANNING_REPO}/claude-backup/hooks/` to `${PROJECT_REPO}/.claude/hooks/`.
 
 2. **IMPORTANT — Bash path conversion**: The hooks run in Git Bash, which uses
    Unix-style paths. Convert the developer's Windows paths to bash-compatible format:
@@ -80,10 +81,10 @@ developer's paths.
    `PLANNING_DIR="${PLANNING_REPO}"`) — they resolve automatically
    from the literal values set above.
 
-5. Verify `.claude/settings.json` contains the planning hook registrations
+5. Verify `${PROJECT_REPO}/.claude/settings.json` contains the planning hook registrations
    (this was handled in Step 4 item 2 — just confirm it's correct).
 
-6. Ensure all `.sh` files have Unix line endings (LF, not CRLF).
+6. Ensure all `${PROJECT_REPO}/.claude/hooks/*.sh` files have Unix line endings (LF, not CRLF).
 
 ## Step 5 — Create handover file
 
@@ -110,7 +111,7 @@ _None._
 Now that the environment is configured, give the project briefing:
 
 1. Check if `main/STATE.md` exists in the planning repo.
-   - If it does NOT exist, say: **"Environment configured! Run `/initial-planning` to set up your project."**
+   - If it does NOT exist, say: **"Environment configured! Close this session, open Claude Code in your project repo (`${PROJECT_REPO}`), and run `/initial-planning` to set up your project."**
      and stop here.
    - If it exists, continue:
 2. Read `main/STATE.md`
@@ -120,4 +121,4 @@ Now that the environment is configured, give the project briefing:
    - Project summary (5 lines)
    - Current phase and what's been completed
    - Recommended reading for the current phase
-6. Ask: **"You're all set up. What would you like to start with?"**
+6. Ask: **"You're all set up. Close this session, open Claude Code in your project repo (`${PROJECT_REPO}`), and run `/moin` to start working."**
